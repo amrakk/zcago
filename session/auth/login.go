@@ -164,7 +164,11 @@ func makeServerInfoRequest(ctx context.Context, sc session.MutableContext, param
 	u := httpx.MakeURL(sc, "https://wpa.chat.zalo.me/api/login/getServerInfo", params, false)
 	response, err := httpx.Request(ctx, sc, u, nil)
 	if err != nil {
-		return nil, errs.WrapZCA("Failed to fetch server info: "+response.Status, "auth.makeServerInfoRequest", err)
+		status := "no response"
+		if response != nil {
+			status = response.Status
+		}
+		return nil, errs.WrapZCA("Failed to fetch server info: "+status, "auth.makeServerInfoRequest", err)
 	}
 
 	return response, nil
